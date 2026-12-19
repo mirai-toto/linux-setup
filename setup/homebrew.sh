@@ -2,7 +2,7 @@
 # Sourced by install.sh so subsequent installers inherit Homebrew's PATH.
 
 install_homebrew() {
-  local brew_bin brew_env profile_line
+  local brew_bin brew_env
   brew_bin=$(command -v brew || true)
   if [ -z "$brew_bin" ]; then
     brew_bin=/home/linuxbrew/.linuxbrew/bin/brew
@@ -16,10 +16,6 @@ install_homebrew() {
 
   brew_env=$("$brew_bin" shellenv)
   eval "$brew_env"
-  printf -v profile_line 'eval "$(%q shellenv)"' "$brew_bin"
-  if ! grep -Fxqs -- "$profile_line" "$HOME/.profile"; then
-    printf '\n%s\n' "$profile_line" >> "$HOME/.profile"
-  fi
   if brew analytics state | grep -q "enabled"; then
     brew analytics off
   fi

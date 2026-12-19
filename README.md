@@ -36,6 +36,8 @@ cd ~/linux-setup
 
 The `setup/` directory contains the individual provisioning steps. `install.sh` runs them in dependency order; distro-specific prerequisites live in `distro/`.
 
+Homebrew is loaded for the installer process. The dotfiles configure it for future Zsh sessions.
+
 Use the current checkouts of both repositories when upgrading an existing machine. For configuration-only changes, run `dotfiles/apply.sh`.
 
 After install, restart your terminal or run `exec zsh`.
