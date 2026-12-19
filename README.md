@@ -2,14 +2,14 @@
 
 Linux system provisioner — sets up a fresh machine and bootstraps [dotfiles](https://github.com/mirai-toto/dotfiles).
 
-This repo handles everything that requires distro-level knowledge, leaving the dotfiles repo focused purely on configuration.
+This repo installs shared tools and configures the host. The dotfiles repo owns user configuration.
 
 This repo sets up:
 
 - 🐧 **Distro dependencies** — build tools and locale per distro
-- 🍺 **Homebrew** — installs and initializes Homebrew
+- 🍺 **Shared tools** — Homebrew (`Brewfile`), Cargo (`CargoPackages`), Commitlint's npm config, Flutter, and tool plugins
 - 🐚 **dotfiles** — clones and runs `dotfiles/install.sh`
-- 📦 **npm globals** — commitlint
+- 🛠️ **Host configuration** — default login shell and the WSL environment fix
 - 🪟 **Windows Terminal** — auto-configured when running under WSL
 
 ---
@@ -28,10 +28,15 @@ cd ~/linux-setup
 
 1. Detects the distro and installs build dependencies
 2. Configures locale (`en_US.UTF-8`)
-3. Clones [dotfiles](https://github.com/mirai-toto/dotfiles) next to this repository and runs its `install.sh`
-4. Installs npm global packages
-5. Clones [browser-tools](https://github.com/mirai-toto/browser-tools) next to this repository and runs its installer unattended for both OpenCode and Claude Code: Playwright on Linux, plus Windows Chrome on WSL
-6. **(WSL only)** Installs and configures Windows Terminal via [wt-settings](https://github.com/mirai-toto/wt-settings)
+3. Initializes Homebrew, installs the Brewfile and Cargo packages, and sets up Commitlint and Flutter
+4. Clones [dotfiles](https://github.com/mirai-toto/dotfiles) next to this repository if needed and applies its user configuration
+5. Installs shared OpenCode plugins and TPM, then sets Homebrew's Zsh as the default login shell
+6. Runs [browser-tools](https://github.com/mirai-toto/browser-tools) for OpenCode and Claude Code: Playwright on Linux, plus Windows Chrome on WSL
+7. **(WSL only)** Removes the static `PATH` override from `/etc/environment` if present and configures Windows Terminal via [wt-settings](https://github.com/mirai-toto/wt-settings)
+
+The `setup/` directory contains the individual provisioning steps. `install.sh` runs them in dependency order; distro-specific prerequisites live in `distro/`.
+
+Use the current checkouts of both repositories when upgrading an existing machine. For configuration-only changes, run `dotfiles/apply.sh`.
 
 After install, restart your terminal or run `exec zsh`.
 
